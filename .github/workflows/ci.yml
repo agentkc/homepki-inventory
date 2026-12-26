@@ -1,0 +1,24 @@
+name: Inventory preview CI
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version: '1.27.5'
+          cache: false
+      - run: bash build.sh
+      - name: Vulnerability qualification
+        env:
+          GOTOOLCHAIN: local
+        run: |
+          GOBIN="$RUNNER_TEMP" go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
+          "$RUNNER_TEMP/govulncheck" ./...
+          "$RUNNER_TEMP/govulncheck" -mode=binary build/homepkiinventory

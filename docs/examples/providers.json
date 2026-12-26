@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "providers": [
+    {
+      "id": "ucm-example",
+      "kind": "ucm",
+      "enabled": false,
+      "origin": "https://ucm.example.com",
+      "credential_ref": "ucm-example",
+      "trust_profile": "system",
+      "health_policy": {
+        "warning_hours": 720,
+        "critical_hours": 168
+      }
+    }
+  ]
+}

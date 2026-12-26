@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="zoraxy.csrf.Token" content="{{.csrfToken}}"><title>HomePKI Inventory</title><link rel="stylesheet" href="style.css"><script defer src="inventory.js"></script><script defer src="provider_inventory.js"></script></head>
+<body><main><header><div><div class="eyebrow">HOME, INC. / CERTIFICATE MANAGEMENT</div><h1>HomePKI Inventory</h1><p>v0.8.0 development preview · Read-only inventory</p></div><button id="refresh" type="button">Refresh TLS endpoints</button></header><section class="notice">Inspection only. Issuance, deployment, key exports and DNS changes are not available in this release.</section>
+<h2 class="endpoint-section-heading">TLS endpoint inventory</h2>
+<section class="metrics" aria-label="TLS endpoint health summary"><div><span>Inspected</span><strong id="total">—</strong></div><div><span>Healthy</span><strong id="healthy">—</strong></div><div><span>Needs attention</span><strong id="attention">—</strong></div></section><p id="message" role="status">Loading inventory…</p><section id="cards" aria-label="Certificate inventory"></section>
+<section class="provider-panel" aria-labelledby="provider-heading">
+    <header class="provider-section-header">
+        <div>
+            <h2 id="provider-heading">Certificate authorities</h2>
+            <p>Provider inventory and independent certificate assessments.</p>
+        </div>
+        <button id="provider-lock" type="button"
+                class="secondary-button" hidden>
+            Lock inventory
+        </button>
+    </header>
+
+    <form id="provider-unlock-form" class="provider-auth"
+          method="post" autocomplete="off">
+        <div class="provider-token-field">
+            <label for="provider-token">Operator access token</label>
+            <input id="provider-token"
+                   type="password"
+                   autocomplete="off"
+                   autocapitalize="off"
+                   spellcheck="false"
+                   minlength="64"
+                   maxlength="64"
+                   pattern="[0-9a-f]{64}"
+                   aria-describedby="provider-auth-hint"
+                   required>
+            <small id="provider-auth-hint">
+                Use your HomePKI operator token, not a provider API key.
+            </small>
+        </div>
+        <button id="provider-unlock" type="submit">
+            Unlock inventory
+        </button>
+    </form>
+
+    <p id="provider-message" role="status" aria-live="polite">
+        Provider inventory is locked.
+    </p>
+
+    <div id="provider-browser" hidden>
+        <div class="provider-toolbar">
+            <div class="provider-select-field">
+                <label for="provider-select">Certificate provider</label>
+                <select id="provider-select" disabled></select>
+            </div>
+            <button id="provider-refresh" type="button" disabled>
+                Refresh certificates
+            </button>
+        </div>
+
+        <div class="provider-metrics" aria-label="Certificate health summary">
+            <div>
+                <span>Certificates</span>
+                <strong id="provider-total">—</strong>
+            </div>
+            <div>
+                <span>Healthy</span>
+                <strong id="provider-healthy">—</strong>
+            </div>
+            <div>
+                <span>Warning / critical</span>
+                <strong id="provider-attention">—</strong>
+            </div>
+            <div>
+                <span>Unknown health</span>
+                <strong id="provider-unknown">—</strong>
+            </div>
+        </div>
+
+        <section id="provider-filters"
+                 class="provider-filters"
+                 aria-label="Filter provider certificates">
+
+            <div class="provider-filter-field provider-search-field">
+                <label for="provider-search">
+                    Search certificates
+                </label>
+                <input id="provider-search"
+                       type="search"
+                       maxlength="128"
+                       autocomplete="off"
+                       spellcheck="false"
+                       placeholder="Name, issuer, serial number or SAN"
+                       disabled>
+            </div>
+
+            <div class="provider-filter-field">
+                <label for="provider-health-filter">
+                    Lifecycle status
+                </label>
+                <select id="provider-health-filter" disabled>
+                    <option value="all">All statuses</option>
+                    <option value="valid">Valid</option>
+                    <option value="expiring">Expiring</option>
+                    <option value="critical">Critical</option>
+                    <option value="expired">Expired</option>
+                    <option value="revoked">Revoked</option>
+                    <option value="not_yet_valid">Not yet valid</option>
+                    <option value="unknown">Unknown</option>
+                </select>
+            </div>
+
+            <div class="provider-filter-field">
+                <label for="provider-algorithm-filter">
+                    Algorithm / family
+                </label>
+                <input id="provider-algorithm-filter"
+                       type="search"
+                       maxlength="64"
+                       autocomplete="off"
+                       spellcheck="false"
+                       placeholder="RSA, ECDSA, ML-DSA..."
+                       disabled>
+            </div>
+
+            <div class="provider-filter-field">
+                <label for="provider-pqc-filter">
+                    Post-quantum (displayed evidence)
+                </label>
+                <select id="provider-pqc-filter" disabled>
+                    <option value="all">All algorithms</option>
+                    <option value="yes">Yes</option>
+                    <option value="no">No</option>
+                    <option value="unknown">Unknown</option>
+                </select>
+            </div>
+
+            <button id="provider-filter-reset"
+                    type="button"
+                    class="secondary-button"
+                    disabled>
+                Reset filters
+            </button>
+        </section>
+
+        <p id="provider-filter-count"
+           class="provider-filter-count"
+           role="status"
+           aria-live="polite"></p>
+
+        <nav id="provider-pagination-top"
+             class="provider-pagination provider-pagination-top"
+             aria-label="Certificate inventory pages, top"
+             tabindex="-1"
+             hidden>
+            <button id="provider-prev-top"
+                    type="button"
+                    class="secondary-button"
+                    aria-controls="provider-cards"
+                    disabled>
+                Previous
+            </button>
+            <span id="provider-page-top"
+                  aria-live="polite"></span>
+            <button id="provider-next-top"
+                    type="button"
+                    class="secondary-button"
+                    aria-controls="provider-cards"
+                    disabled>
+                Next
+            </button>
+        </nav>
+
+        <section id="provider-cards"
+                 aria-label="Provider certificates"></section>
+
+        <nav id="provider-pagination"
+             class="provider-pagination"
+             aria-label="Certificate inventory pages, bottom"
+             hidden>
+            <button id="provider-prev"
+                    type="button"
+                    class="secondary-button"
+                    aria-controls="provider-cards"
+                    disabled>
+                Previous
+            </button>
+            <span id="provider-page"></span>
+            <button id="provider-next"
+                    type="button"
+                    class="secondary-button"
+                    aria-controls="provider-cards"
+                    disabled>
+                Next
+            </button>
+        </nav>
+    </div>
+</section>
+<footer>Configure targets in /etc/homepki-inventory/config.json. Restart the plugin after changing configuration. · <a href="https://github.com/agentkc/homepki-inventory" target="_blank" rel="noopener noreferrer">Source code (AGPL-3.0)</a></footer></main></body></html>

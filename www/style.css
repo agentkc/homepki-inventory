@@ -1,0 +1,479 @@
+*{box-sizing:border-box}body{margin:0;background:#101922;color:#e5edf4;font:15px system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}h1{font-size:32px;margin:8px 0}h2{margin:0;font-size:20px}p{color:#a8b9c7}.eyebrow{font-size:11px;letter-spacing:.14em;color:#75d4c1}button{background:#85e1cf;color:#122b2b;border:0;border-radius:7px;padding:12px 18px;font-weight:700;cursor:pointer}button:disabled{opacity:.5;cursor:wait}.notice{padding:16px;border:1px solid #406272;background:#1b2c38;border-radius:9px;margin:20px 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.metrics div,article{background:#192631;border:1px solid #324653;padding:18px;border-radius:9px}.metrics span{display:block;color:#a8b9c7}.metrics strong{display:block;font-size:30px;margin-top:8px}#cards{display:grid;gap:12px}article header{align-items:flex-start}.badge{border:1px solid #8298a6;padding:5px 9px;border-radius:5px;font-size:12px}.healthy{color:#85e1cf}.invalid,.expired,.unreachable,.renew_soon{color:#ffd08b}dl{display:grid;grid-template-columns:minmax(100px,160px) minmax(0,1fr);gap:7px 15px}dt{color:#a8b9c7}dd{margin:0;overflow-wrap:anywhere}footer{margin:24px 0;color:#a8b9c7;font-size:13px}@media(max-width:500px){main{padding:15px}.metrics{grid-template-columns:1fr}dl{grid-template-columns:1fr}dd{margin-bottom:6px}}
+/* Provider-neutral certificate inventory */
+
+[hidden] {
+    display: none !important;
+}
+
+.provider-panel {
+    margin-top: 36px;
+    padding-top: 26px;
+    border-top: 1px solid #324653;
+}
+
+.provider-section-header {
+    margin-bottom: 16px;
+}
+
+.provider-section-header h2 {
+    font-size: 26px;
+}
+
+.provider-section-header p {
+    margin-bottom: 0;
+}
+
+.provider-auth,
+.provider-toolbar {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 18px;
+    border: 1px solid #324653;
+    border-radius: 9px;
+    background: #192631;
+}
+
+.provider-token-field,
+.provider-select-field {
+    display: grid;
+    gap: 8px;
+    flex: 1;
+    min-width: 0;
+}
+
+.provider-panel label {
+    color: #d9e7ef;
+    font-weight: 650;
+    font-size: 14px;
+}
+
+.provider-panel input,
+.provider-panel select {
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 1px solid #526c7b;
+    border-radius: 6px;
+    background: #101922;
+    color: #e5edf4;
+    font: inherit;
+}
+
+.provider-panel input:focus-visible,
+.provider-panel select:focus-visible,
+.provider-panel button:focus-visible,
+.provider-panel summary:focus-visible {
+    outline: 2px solid #85e1cf;
+    outline-offset: 4px;
+}
+
+.provider-panel small {
+    font-size: 12px;
+    color: #a8b9c7;
+}
+
+.secondary-button {
+    background: #233541;
+    color: #d9e7ef;
+    border: 1px solid #526c7b;
+}
+
+.provider-metrics {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 12px;
+    margin: 18px 0;
+}
+
+.provider-metrics > div {
+    min-width: 0;
+    padding: 16px;
+    background: #192631;
+    border: 1px solid #324653;
+    border-radius: 9px;
+}
+
+.provider-metrics span {
+    display: block;
+    color: #a8b9c7;
+    font-size: 13px;
+}
+
+.provider-metrics strong {
+    display: block;
+    margin-top: 8px;
+    font-size: 28px;
+}
+
+#provider-cards {
+    display: grid;
+    gap: 14px;
+}
+
+.provider-card h3 {
+    font-size: 19px;
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.provider-card header p {
+    margin: 6px 0 0;
+    font-size: 13px;
+}
+
+.provider-card .badge {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.provider-card .badge.warning {
+    border-color: #b58b54;
+    color: #ffd08b;
+}
+
+.provider-card .badge.critical {
+    border-color: #bb7777;
+    color: #ffb4b4;
+}
+
+.provider-card .badge.unknown {
+    color: #a8b9c7;
+}
+
+.provider-card details {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid #324653;
+}
+
+.provider-card summary {
+    cursor: pointer;
+    color: #85e1cf;
+    font-weight: 650;
+}
+
+.provider-card h4 {
+    color: #cfe0e9;
+    margin: 20px 0 6px;
+    font-size: 14px;
+}
+
+.provider-card dl {
+    font-size: 14px;
+    align-items: start;
+}
+
+.provider-card dd {
+    white-space: pre-wrap;
+}
+
+.provider-pagination {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 20px;
+}
+
+#provider-message {
+    min-height: 22px;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 700px) {
+    .provider-metrics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .provider-auth,
+    .provider-toolbar {
+        align-items: stretch;
+    }
+
+    .provider-token-field,
+    .provider-select-field {
+        flex-basis: 100%;
+    }
+}
+
+@media (max-width: 380px) {
+    .provider-metrics {
+        grid-template-columns: 1fr;
+    }
+
+    .provider-pagination button {
+        padding: 10px 12px;
+    }
+}
+
+/* Compact provider certificate presentation.
+   The existing endpoint inventory is unchanged. */
+
+#provider-cards .provider-card {
+    min-width: 0;
+    padding: 16px;
+}
+
+#provider-cards .provider-card header {
+    gap: 10px 16px;
+}
+
+#provider-cards .provider-card header > div {
+    min-width: 0;
+    flex: 1 1 220px;
+}
+
+#provider-cards .provider-card header p {
+    overflow-wrap: anywhere;
+}
+
+#provider-cards .provider-card .badge {
+    max-width: 100%;
+    line-height: 1.4;
+}
+
+#provider-cards .provider-card > dl {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 145px) minmax(0, 1fr)
+        minmax(0, 145px) minmax(0, 1fr);
+    gap: 8px 14px;
+    margin: 16px 0 0;
+    line-height: 1.45;
+}
+
+#provider-cards .provider-card dt,
+#provider-cards .provider-card dd {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+#provider-cards .provider-card dd {
+    margin: 0;
+    color: #e5edf4;
+}
+
+#provider-cards .provider-card details {
+    margin-top: 16px;
+    padding-top: 12px;
+}
+
+#provider-cards .provider-card details > dl {
+    grid-template-columns:
+        minmax(0, 180px) minmax(0, 1fr);
+    gap: 7px 14px;
+}
+
+#provider-cards .provider-card summary {
+    padding: 3px 0;
+    line-height: 1.5;
+}
+
+#provider-cards .provider-card details[open] h4 {
+    padding-top: 12px;
+    border-top: 1px solid #324653;
+}
+
+@media (max-width: 850px) {
+    #provider-cards .provider-card > dl,
+    #provider-cards .provider-card details > dl {
+        grid-template-columns:
+            minmax(0, 0.9fr)
+            minmax(0, 1.1fr);
+        gap: 8px 12px;
+    }
+}
+
+@media (max-width: 500px) {
+    #provider-cards .provider-card {
+        padding: 14px;
+    }
+
+    #provider-cards .provider-card h3 {
+        font-size: 17px;
+    }
+
+    #provider-cards .provider-card header > div {
+        flex-basis: 100%;
+    }
+
+    #provider-cards .provider-card dl {
+        font-size: 13px;
+    }
+
+    #provider-cards .provider-card summary {
+        font-size: 13px;
+    }
+}
+
+/* Local provider inventory search and filtering. */
+
+.provider-filters {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
+    align-items: end;
+    gap: 14px;
+    padding: 16px;
+    margin-top: 18px;
+    background: #192631;
+    border: 1px solid #324653;
+    border-radius: 9px;
+}
+
+.provider-filter-field {
+    min-width: 0;
+    display: grid;
+    gap: 8px;
+}
+
+.provider-search-field {
+    grid-column: 1 / -1;
+}
+
+.provider-filter-field input,
+.provider-filter-field select {
+    min-width: 0;
+}
+
+.provider-filter-count {
+    margin: 12px 0 16px;
+    min-height: 20px;
+    color: #a8b9c7;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.provider-filters button {
+    min-height: 44px;
+}
+
+@media (max-width: 850px) {
+    .provider-filters {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 500px) {
+    .provider-filters {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 12px;
+        padding: 14px;
+    }
+
+    .provider-search-field {
+        grid-column: auto;
+    }
+
+    .provider-filters button {
+        width: 100%;
+    }
+}
+
+/* Provider certificate navigation and inventory distinction. */
+
+.endpoint-section-heading {
+    margin: 22px 0 14px;
+    font-size: 23px;
+}
+
+.provider-pagination {
+    display: grid;
+    grid-template-columns:
+        auto minmax(0, 1fr) auto;
+    gap: 10px;
+    align-items: center;
+}
+
+.provider-pagination-top {
+    margin: 0 0 16px;
+    padding: 12px;
+    border: 1px solid #324653;
+    border-radius: 8px;
+    background: #192631;
+    scroll-margin-top: 16px;
+}
+
+.provider-pagination span {
+    text-align: center;
+    color: #cfe0e9;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.provider-pagination button {
+    min-height: 44px;
+}
+
+.provider-pagination-top:focus-visible {
+    outline: 2px solid #85e1cf;
+    outline-offset: 4px;
+}
+
+.provider-panel button:not(:disabled),
+.provider-panel summary {
+    cursor: pointer;
+}
+
+#provider-cards .provider-card summary {
+    min-height: 36px;
+}
+
+@media (max-width: 500px) {
+    .provider-pagination-top {
+        padding: 8px;
+    }
+
+    .provider-pagination {
+        gap: 6px;
+    }
+
+    .provider-pagination button {
+        padding: 10px;
+        font-size: 12px;
+    }
+
+    .provider-pagination span {
+        font-size: 12px;
+    }
+
+    .provider-panel .provider-metrics {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+        gap: 8px;
+    }
+
+    .provider-panel .provider-metrics > div {
+        padding: 12px;
+    }
+
+    .provider-panel .provider-metrics strong {
+        font-size: 24px;
+    }
+
+    .provider-filters {
+        gap: 10px;
+    }
+
+    .provider-auth button,
+    .provider-toolbar button,
+    .provider-section-header > button {
+        width: 100%;
+        min-height: 44px;
+    }
+}
+
+
+/* Genuine certificate issuer layout on narrow screens. */
+@media (max-width: 500px) {
+    #provider-cards .provider-card > dl > dt:first-child,
+    #provider-cards .provider-card > dl > dd:nth-child(2) {
+        grid-column: 1 / -1;
+    }
+
+    #provider-cards .provider-card > dl > dd:nth-child(2) {
+        margin-bottom: 6px;
+        overflow-wrap: anywhere;
+    }
+}
